@@ -1,0 +1,222 @@
+/* Medical Imaging Workflow Section — Hero-twin dark DICOM MPR stage + animated pipeline */
+
+.med-hero {
+  position: relative;
+  min-height: 92dvh;
+  padding-block: clamp(4.5rem, 8vh, 6.5rem) clamp(3rem, 5vh, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 5vh, 4rem);
+  border-top: var(--border-thin);
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+.med-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 48% at 72% 42%,
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.med-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.med-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.med-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 34%, color-mix(in srgb, var(--bg) 28%, transparent) 52%, transparent 66%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent) 0%, transparent 14%, transparent 80%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.med-reticle {
+  position: absolute;
+  top: clamp(3rem, 6vh, 4.5rem);
+  left: 44%;
+  right: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
+  bottom: clamp(10.5rem, 18vh, 13.5rem);
+  border: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.med-in {
+  position: relative;
+  z-index: var(--z-content);
+  margin-block: auto;
+}
+
+.med-in h2 {
+  margin-top: var(--space-5);
+  font-size: clamp(2.5rem, 5.2vw, 4.65rem);
+  max-width: 15ch;
+}
+
+.med-in h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.med-in .hero-sub {
+  max-width: 31rem;
+}
+
+/* 6-Stage End-to-End Medical Annotation Workflow Bar */
+.med-flow-wrap {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.med-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.med-step {
+  position: relative;
+  padding: 0.85rem 0.9rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 86%, var(--graphite));
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.med-step::after {
+  content: '\2192';
+  position: absolute;
+  top: 50%;
+  right: -0.62rem;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.med-step:last-child::after {
+  display: none;
+}
+
+.med-step:hover,
+.med-step.is-active {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  transform: translateY(-2px);
+}
+
+.med-step-n {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
+.med-step.is-active .med-step-n,
+.med-step:hover .med-step-n {
+  color: var(--accent);
+}
+
+.med-step-t {
+  font-family: var(--font-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--fg);
+  line-height: 1.25;
+}
+
+.med-step-s {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--fg-muted);
+  line-height: 1.3;
+}
+
+@media (max-width: 1120px) {
+  .med-reticle {
+    left: 48%;
+  }
+
+  .med-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .med-step::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .med-hero {
+    min-height: auto;
+    padding-block: var(--space-7) var(--space-7);
+    gap: var(--space-6);
+  }
+
+  .med-reticle {
+    display: none;
+  }
+
+  .med-stage {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    order: 2;
+    border-top: var(--border-thin);
+    border-bottom: var(--border-thin);
+  }
+
+  .med-shade {
+    background: linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%);
+  }
+
+  .med-in {
+    order: 1;
+  }
+
+  .med-flow-wrap {
+    order: 3;
+  }
+
+  .med-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-step {
+    transition: none;
+  }
+}

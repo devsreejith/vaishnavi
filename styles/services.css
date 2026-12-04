@@ -1,0 +1,194 @@
+/* Services / Capabilities — 3-column 3D-tilting chrome objects + orbital rings */
+
+.services {
+  border-top: var(--border-thin);
+}
+
+.objs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.obj {
+  display: flex;
+  flex-direction: column;
+}
+
+.obj-scene {
+  position: relative;
+  aspect-ratio: 1 / 0.92;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin-bottom: var(--space-4);
+  cursor: pointer;
+}
+
+.obj-body {
+  position: relative;
+  width: 84%;
+  height: 84%;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-out);
+  will-change: transform;
+}
+
+.obj-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+    transparent 68%
+  );
+  filter: blur(18px);
+  opacity: 0.7;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.obj-scene:hover .obj-glow,
+.obj-scene.is-active .obj-glow {
+  opacity: 1;
+}
+
+.obj-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  pointer-events: none;
+  transition: transform 400ms var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.obj-ring.r1 {
+  transform: rotateX(68deg) rotateZ(18deg);
+}
+
+.obj-ring.r2 {
+  inset: 18%;
+  border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+  transform: rotateY(64deg) rotateZ(-24deg);
+}
+
+.obj-scene:hover .obj-ring.r1,
+.obj-scene.is-active .obj-ring.r1 {
+  transform: rotateX(62deg) rotateZ(54deg) scale(1.06);
+  border-color: var(--accent);
+}
+
+.obj-scene:hover .obj-ring.r2,
+.obj-scene.is-active .obj-ring.r2 {
+  transform: rotateY(54deg) rotateZ(-58deg) scale(1.06);
+}
+
+.obj-img {
+  position: relative;
+  width: 80%;
+  height: 80%;
+  border-radius: var(--radius-pill);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid color-mix(in srgb, var(--chrome) 22%, transparent);
+  box-shadow: inset 0 0 28px 10px var(--bg);
+  mix-blend-mode: lighten;
+  transform: translateZ(24px);
+}
+
+.obj-img[data-sprite="0"] { background-image: url('../media/lidar-platform.jpg'); }
+.obj-img[data-sprite="1"] { background-image: url('../media/medical-dicom.jpg'); }
+.obj-img[data-sprite="2"] { background-image: url('../media/microservices-arch.jpg'); }
+
+/* Orbiting sparkles */
+.sp {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  pointer-events: none;
+}
+
+.sp.s1 { top: 18%; left: 22%; }
+.sp.s2 { top: 24%; right: 16%; background-color: var(--fg); }
+.sp.s3 { bottom: 20%; left: 16%; background-color: var(--fg); }
+.sp.s4 { bottom: 18%; right: 24%; }
+
+.obj-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: var(--border-thin);
+  font-size: var(--text-mono);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.obj-n {
+  color: var(--accent);
+}
+
+.obj-time {
+  color: var(--fg-dim);
+}
+
+.obj h3 {
+  font-size: var(--text-h3);
+  color: var(--fg);
+  margin-bottom: var(--space-3);
+}
+
+.obj-copy {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.obj-pts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--chrome);
+}
+
+.obj-pts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.obj-pts li::before {
+  content: '—';
+  color: var(--accent);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.obj-price {
+  margin-top: auto;
+  font-size: var(--text-mono);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  .objs {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .obj-scene {
+    max-width: 340px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}

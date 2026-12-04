@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Work — VAISHNAVI S.J.</title>
+  <meta name="description" content="Case studies in 3D LiDAR point cloud annotation, medical DICOM segmentation, computer vision datasets and edge AI systems by Vaishnavi S.J.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://github.com/vaishnavi-sreeji/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work — VAISHNAVI S.J.">
+  <meta property="og:description" content="LiDAR Annotation Platform, Medical Imaging Annotation, Image Annotation Platform and edge vision systems.">
+  <meta property="og:image" content="media/work-hero-vision.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23C9CDD2' stroke='%23C6FF3D' stroke-width='2.5'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css?v=8">
+  <link rel="stylesheet" href="styles/base.css?v=8">
+  <link rel="stylesheet" href="styles/nav.css?v=8">
+  <link rel="stylesheet" href="styles/work.css?v=8">
+  <link rel="stylesheet" href="styles/contact.css?v=8">
+  <link rel="stylesheet" href="styles/footer.css?v=8">
+
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <nav class="nav-in" aria-label="Primary">
+      <a class="brand" href="index.html#top" aria-label="VAISHNAVI S.J., home">
+        <span class="brand-t">VAISHNAVI S.J.</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#top"><span data-scramble>Home</span></a></li>
+        <li><a href="work.html" aria-current="page"><span data-scramble>Work</span></a></li>
+        <li><a href="index.html#services"><span data-scramble>Capabilities</span></a></li>
+        <li><a href="index.html#about"><span data-scramble>About</span></a></li>
+        <li><a href="contact.html"><span data-scramble>Contact</span></a></li>
+      </ul>
+
+      <div class="nav-r">
+        <span class="mag" data-magnetic>
+          <a class="pill solid sm" href="contact.html">Get in touch</a>
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="nav-burger"
+        id="nav-burger"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="burger-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="drawer-head">
+      <a class="brand" href="index.html#top" aria-label="VAISHNAVI S.J., home">
+        <span class="brand-t">VAISHNAVI S.J.</span>
+      </a>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="drawer-links" aria-label="Mobile">
+      <a href="index.html#top"><span>Home</span><span class="mono">01</span></a>
+      <a href="work.html"><span>Work</span><span class="mono">02</span></a>
+      <a href="index.html#services"><span>Capabilities</span><span class="mono">03</span></a>
+      <a href="index.html#about"><span>About</span><span class="mono">04</span></a>
+      <a href="contact.html"><span>Contact</span><span class="mono">05</span></a>
+    </nav>
+
+    <div class="drawer-foot">
+      <a class="pill solid lg" href="contact.html">
+        <span>Get in touch</span>
+        <span class="arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Work Hero -->
+    <section class="work-hero" id="top" aria-labelledby="work-page-h">
+      <div class="container work-hero-grid">
+        <div>
+          <p class="idx mono" data-reveal>(01) <span>Work</span></p>
+          <h1 id="work-page-h" data-decode>Systems that <em>see &amp; ship</em>.</h1>
+          <p class="sec-sub" data-reveal>
+            3D LiDAR labeling suites, medical DICOM annotation pipelines, computer vision dataset platforms and real-time edge inference.
+          </p>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="lidar" aria-pressed="false">3D &amp; LiDAR</button>
+            <button type="button" class="filter-btn" data-filter="medical" aria-pressed="false">Medical AI</button>
+            <button type="button" class="filter-btn" data-filter="vision" aria-pressed="false">Computer Vision</button>
+            <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Microservices</button>
+          </div>
+          <p class="sr-only" id="filter-status" aria-live="polite">Showing 5 projects</p>
+        </div>
+
+        <div class="work-hero-art" data-reveal>
+          <img
+            src="media/work-hero-vision.jpg"
+            alt="Brushed chrome optical LiDAR and computer vision sensor emitting acid-lime scan rays and point-cloud particles"
+            width="1200"
+            height="900"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="sec" aria-label="Projects">
+      <div class="container case-list" id="case-list">
+        <!-- 1. LiDAR Annotation Platform -->
+        <article class="case-card" id="lidar-annotation" data-category="lidar" data-reveal>
+          <div class="case-media">
+            <img
+              src="media/lidar-platform.jpg"
+              alt="Autonomous LiDAR point-cloud scene with concentric scan rings and 3D acid-lime bounding cuboids"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="case-body">
+            <div class="case-meta mono">
+              <span><strong>01</strong> &middot; 3D Point Clouds &middot; AI Labeling</span>
+              <span>2025</span>
+            </div>
+            <h3>LiDAR Annotation Platform</h3>
+            <p class="case-summary">
+              Annotate 3D point clouds with cuboids, multi-camera synchronization, interpolation, and AI-assisted workflows.
+            </p>
+            <p class="case-detail">
+              Built to accelerate autonomous-driving and spatial perception datasets. Operators label 3D bounding cuboids directly inside synchronized point-cloud frames while projecting boxes onto calibrated multi-camera views, running PointPillars pre-labeling, interpolating trajectories across sequences, and exporting cleanly to KITTI and NuScenes schemas.
+            </p>
+            <ul class="case-checklist" aria-label="LiDAR Annotation Platform capabilities">
+              <li>Cuboid Annotation</li>
+              <li>Multi-Camera Support</li>
+              <li>AI Assisted Labeling</li>
+              <li>Interpolation</li>
+              <li>KITTI &amp; NuScenes Export</li>
+            </ul>
+            <div class="case-stack">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>OpenPCDet</span>
+              <span>PointPillars</span>
+              <span>PyTorch</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Medical Imaging Annotation -->
+        <article class="case-card" id="medical-imaging-annotation" data-category="medical" data-reveal>
+          <div class="case-media">
+            <img
+              src="media/medical-dicom.jpg"
+              alt="Monochrome axial CT scan with translucent acid-lime organ segmentation masks and polygon control vertices"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="case-body">
+            <div class="case-meta mono">
+              <span><strong>02</strong> &middot; CT, MRI, X-Ray &middot; DICOM</span>
+              <span>2025</span>
+            </div>
+            <h3>Medical Imaging Annotation</h3>
+            <p class="case-summary">
+              Annotate CT, MRI, X-Ray and DICOM datasets with segmentation and review workflows.
+            </p>
+            <p class="case-detail">
+              Designed for clinical AI teams working with volumetric radiology studies. Supports native DICOM ingestion, pixel-accurate segmentation masks and polygon contours, AI-assisted pre-segmentation via SAM and Mask R-CNN, and multi-stage annotator-to-reviewer quality assurance with audit logs.
+            </p>
+            <ul class="case-checklist" aria-label="Medical Imaging Annotation capabilities">
+              <li>DICOM Support</li>
+              <li>Segmentation Masks</li>
+              <li>Polygon Annotation</li>
+              <li>Quality Review</li>
+              <li>AI Assisted Labeling</li>
+            </ul>
+            <div class="case-stack">
+              <span>Python</span>
+              <span>Django</span>
+              <span>SAM</span>
+              <span>Mask R-CNN</span>
+              <span>DICOM</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Image Annotation Platform -->
+        <article class="case-card" id="image-annotation-platform" data-category="vision" data-reveal>
+          <div class="case-media">
+            <img
+              src="media/image-annotation.jpg"
+              alt="Overhead urban computer vision frame showing acid-lime bounding boxes, polygon masks, and pedestrian keypoints"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="case-body">
+            <div class="case-meta mono">
+              <span><strong>03</strong> &middot; Computer Vision &middot; Datasets</span>
+              <span>2024</span>
+            </div>
+            <h3>Image Annotation Platform</h3>
+            <p class="case-summary">
+              Create bounding boxes, polygons, masks and keypoint annotations for computer vision projects.
+            </p>
+            <p class="case-detail">
+              A unified workspace for general and geospatial vision projects. Teams manage datasets, assign tasks by role, run YOLOv8 and SAM-assisted predictions, log model-versus-human corrections for active learning, and export clean COCO, Pascal VOC, and YOLO training splits.
+            </p>
+            <ul class="case-checklist" aria-label="Image Annotation Platform capabilities">
+              <li>Bounding Boxes</li>
+              <li>Segmentation Masks</li>
+              <li>Polygons</li>
+              <li>Keypoints</li>
+              <li>Dataset Management</li>
+            </ul>
+            <div class="case-stack">
+              <span>Python</span>
+              <span>Django REST</span>
+              <span>YOLOv8</span>
+              <span>OpenCV</span>
+              <span>MongoDB</span>
+              <span>Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. IR-Guard & Edge Vision -->
+        <article class="case-card" id="ir-guard-edge-vision" data-category="vision" data-reveal>
+          <div class="case-media">
+            <img
+              src="media/edge-thermal.jpg"
+              alt="Monochrome dark thermal infrared feed showing chrome heat signatures inside acid-lime YOLOv5 detection boxes and a perimeter line-crossing tripwire"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="case-body">
+            <div class="case-meta mono">
+              <span><strong>04</strong> &middot; Thermal YOLOv5 &middot; Jetson Nano</span>
+              <span>2023</span>
+            </div>
+            <h3>IR-Guard &amp; Line-Cross Edge Vision</h3>
+            <p class="case-summary">
+              Real-time thermal animal detection and person line-crossing tracking engineered on Nvidia Jetson Nano.
+            </p>
+            <p class="case-detail">
+              At Invendoi AI Solutions, optimized YOLOv5 on thermal camera feeds with systematic hyperparameter tuning and evaluation, achieving a 20% reduction in false positives alongside a DeepSORT line-crossing tracker for reliable perimeter monitoring on edge hardware.
+            </p>
+            <ul class="case-checklist" aria-label="Edge Vision capabilities">
+              <li>Thermal Camera Feeds</li>
+              <li>20% False-Positive Reduction</li>
+              <li>DeepSORT Line Crossing</li>
+              <li>Nvidia Jetson Nano</li>
+              <li>InsightFace Recognition</li>
+            </ul>
+            <div class="case-stack">
+              <span>Python</span>
+              <span>YOLOv5</span>
+              <span>DeepSORT</span>
+              <span>OpenCV</span>
+              <span>TensorFlow</span>
+              <span>Jetson Nano</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Keralotsavam & Sports Microservices -->
+        <article class="case-card" id="keralotsavam-microservices" data-category="systems" data-reveal>
+          <div class="case-media">
+            <img
+              src="media/microservices-arch.jpg"
+              alt="Isometric liquid-chrome and graphite modular compute nodes linked by acid-lime conduits representing Flask and Docker microservices"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="case-body">
+            <div class="case-meta mono">
+              <span><strong>05</strong> &middot; Microservices &middot; Flask &amp; JWT</span>
+              <span>2024</span>
+            </div>
+            <h3>Keralotsavam &amp; Sports Microservices</h3>
+            <p class="case-summary">
+              High-performance microservices platforms with JWT authentication, role-based access control and containerized deployment.
+            </p>
+            <p class="case-detail">
+              Architected and delivered production Flask microservices for Keralotsavam 2023 and an Online Sports Booking System at Klivolks Private Limited, alongside an internal preconfigured-image software management tool.
+            </p>
+            <ul class="case-checklist" aria-label="Microservices capabilities">
+              <li>JWT Authentication</li>
+              <li>Role-Based Authorization</li>
+              <li>REST API Microservices</li>
+              <li>Docker Containerization</li>
+              <li>MongoDB Persistence</li>
+            </ul>
+            <div class="case-stack">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>JWT</span>
+              <span>MongoDB</span>
+              <span>Docker</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Band (Email Only + Animated Wireframe Point-Cloud Hand) -->
+    <section class="band" id="contact-band" aria-labelledby="band-h">
+      <div class="band-stage" aria-hidden="true">
+        <img
+          class="band-poster band-hand-art"
+          src="media/contact-hand-pc.jpg?v=8"
+          alt=""
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
+        <canvas class="band-parts" id="contact-particles" aria-hidden="true"></canvas>
+        <div class="band-shade"></div>
+      </div>
+
+      <div class="container band-in">
+        <p class="chip mono" data-reveal>
+          <i class="dot-live" aria-hidden="true"></i>
+          Open to AI &amp; Software Roles
+        </p>
+
+        <h2 id="band-h" data-decode>
+          Got a vision pipeline that should <em>ship</em>?
+        </h2>
+
+        <p class="band-copy" data-reveal>
+          Reach out directly by email for AI engineering, annotation tooling or Python backend architecture.
+        </p>
+
+        <div class="mail-wrap" data-reveal>
+          <button
+            type="button"
+            class="mail mono"
+            data-copy="vaishnavisivakumar97@gmail.com"
+            aria-label="Copy email address vaishnavisivakumar97@gmail.com"
+          >
+            <span>vaishnavisivakumar97@</span>
+            <span>gmail.com</span>
+          </button>
+          <p class="copy-hint" data-copy-hint aria-live="polite">Click the address to copy it</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <div class="container foot-in">
+      <div class="foot-about">
+        <p>AI &amp; Computer Vision Software Engineer. India, building production systems globally.</p>
+        <p class="mono status"><i class="dot-live" aria-hidden="true"></i>Open to full-time &amp; consulting</p>
+      </div>
+
+      <nav class="foot-col" aria-label="Pages">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html#top">Home</a></li>
+          <li><a href="index.html#services">Capabilities</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-label="Social">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/vaishnavi-sj/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/vaishnavi-sreeji/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:vaishnavisivakumar97@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h3>Local time</h3>
+        <div class="foot-time"><span data-clock="ist">--:--:--</span> IST</div>
+        <div class="foot-coords">INDIA &middot; 20.5937° N, 78.9629° E</div>
+      </div>
+    </div>
+
+    <div class="container foot-base mono">
+      <span>&copy; 2026 VAISHNAVI S.J.</span>
+      <span>Python &middot; Computer Vision &middot; MLOps</span>
+      <a href="#top">Back to top &#8593;</a>
+    </div>
+
+    <div class="foot-word" aria-hidden="true">VAISHNAVI S.J.</div>
+  </footer>
+
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="scripts/content.js?v=9"></script>
+  <script defer src="scripts/particles.js?v=9"></script>
+  <script defer src="scripts/work.js?v=9"></script>
+  <script defer src="scripts/contact.js?v=9"></script>
+  <script defer src="scripts/main.js?v=9"></script>
+</body>
+</html>
