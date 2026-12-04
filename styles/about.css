@@ -46,8 +46,8 @@
 
 .pc.tl { top: 0.75rem; left: 0.75rem; border-top-width: 1.5px; border-left-width: 1.5px; }
 .pc.tr { top: 0.75rem; right: 0.75rem; border-top-width: 1.5px; border-right-width: 1.5px; }
-.pc.bl { bottom: 2.35rem; left: 0.75rem; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-.pc.br { bottom: 2.35rem; right: 0.75rem; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.pc.bl { bottom: 0.75rem; left: 0.75rem; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.pc.br { bottom: 0.75rem; right: 0.75rem; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .portrait figcaption {
   margin-top: var(--space-3);

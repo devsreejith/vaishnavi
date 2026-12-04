@@ -27,16 +27,16 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Critical Design Tokens & Base Styles -->
-  <link rel="stylesheet" href="styles/tokens.css?v=9">
-  <link rel="stylesheet" href="styles/base.css?v=9">
-  <link rel="stylesheet" href="styles/nav.css?v=9">
-  <link rel="stylesheet" href="styles/hero.css?v=9">
-  <link rel="stylesheet" href="styles/medical.css?v=9">
-  <link rel="stylesheet" href="styles/work.css?v=9">
-  <link rel="stylesheet" href="styles/services.css?v=9">
-  <link rel="stylesheet" href="styles/about.css?v=9">
-  <link rel="stylesheet" href="styles/contact.css?v=9">
-  <link rel="stylesheet" href="styles/footer.css?v=9">
+  <link rel="stylesheet" href="styles/tokens.css?v=10">
+  <link rel="stylesheet" href="styles/base.css?v=10">
+  <link rel="stylesheet" href="styles/nav.css?v=10">
+  <link rel="stylesheet" href="styles/hero.css?v=10">
+  <link rel="stylesheet" href="styles/medical.css?v=10">
+  <link rel="stylesheet" href="styles/work.css?v=10">
+  <link rel="stylesheet" href="styles/services.css?v=10">
+  <link rel="stylesheet" href="styles/about.css?v=10">
+  <link rel="stylesheet" href="styles/contact.css?v=10">
+  <link rel="stylesheet" href="styles/footer.css?v=11">
 
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -118,10 +118,6 @@
         <div class="hero-shade"></div>
       </div>
 
-      <div class="reticle" aria-hidden="true">
-        <span class="rr mono" id="particle-count-readout">PARTICLES 2,400 / 2,400</span>
-      </div>
-
       <div class="container hero-in">
         <p class="chip mono" data-reveal>
           <i class="dot-live" aria-hidden="true"></i>
@@ -164,11 +160,6 @@
             <span class="stat-l">Noise Cut</span>
           </li>
         </ul>
-
-        <div class="hud-r" aria-hidden="true">
-          <div>PTR <strong id="hud-ptr">+0.00 +0.00</strong></div>
-          <div>INDIA <strong data-clock="ist">--:--:--</strong></div>
-        </div>
       </div>
     </section>
 
@@ -304,12 +295,6 @@
       <div class="med-stage" aria-hidden="true">
         <canvas class="med-canvas" id="med-canvas"></canvas>
         <div class="med-shade"></div>
-      </div>
-
-      <div class="med-reticle" aria-hidden="true">
-        <i class="rc tl"></i><i class="rc tr"></i><i class="rc bl"></i><i class="rc br"></i>
-        <span class="rl mono">OBJ_02 / DICOM.MPR.SEGMENT</span>
-        <span class="rr mono" id="med-slice-readout">SLICE 064 / 128 · DICE 0.97</span>
       </div>
 
       <div class="container med-in">
@@ -491,10 +476,6 @@
           <i class="pc tr" aria-hidden="true"></i>
           <i class="pc bl" aria-hidden="true"></i>
           <i class="pc br" aria-hidden="true"></i>
-          <figcaption class="mono">
-            <span>FIG.01 — India</span>
-            <span><span data-clock="ist">--:--:--</span> IST</span>
-          </figcaption>
         </figure>
 
         <div class="about-copy">
@@ -559,43 +540,10 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Minimal Footer -->
   <footer class="foot" id="foot">
-    <div class="container foot-in">
-      <div class="foot-about">
-        <p>AI &amp; Computer Vision Software Engineer. India, building production systems globally.</p>
-        <p class="mono status"><i class="dot-live" aria-hidden="true"></i>Open to full-time &amp; consulting</p>
-      </div>
-
-      <nav class="foot-col" aria-label="Pages">
-        <h3>Pages</h3>
-        <ul>
-          <li><a href="work.html">Work</a></li>
-          <li><a href="#services">Capabilities</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <nav class="foot-col" aria-label="Social">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/vaishnavi-sj/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/vaishnavi-sreeji/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="mailto:vaishnavisivakumar97@gmail.com">Email</a></li>
-        </ul>
-      </nav>
-
-      <div class="foot-col">
-        <h3>Local time</h3>
-        <div class="foot-time"><span data-clock="ist">--:--:--</span> IST</div>
-        <div class="foot-coords">INDIA &middot; 20.5937° N, 78.9629° E</div>
-      </div>
-    </div>
-
     <div class="container foot-base mono">
       <span>&copy; 2026 VAISHNAVI S.J.</span>
-      <span>Python &middot; Computer Vision &middot; MLOps</span>
       <a href="#top">Back to top &#8593;</a>
     </div>
 
@@ -615,12 +563,12 @@
 
   <!-- Pinned Three.js r160 UMD build -->
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script defer src="scripts/content.js?v=9"></script>
-  <script defer src="scripts/particles.js?v=9"></script>
-  <script defer src="scripts/medical.js?v=9"></script>
-  <script defer src="scripts/work.js?v=9"></script>
-  <script defer src="scripts/services.js?v=9"></script>
-  <script defer src="scripts/contact.js?v=9"></script>
-  <script defer src="scripts/main.js?v=9"></script>
+  <script defer src="scripts/content.js?v=10"></script>
+  <script defer src="scripts/particles.js?v=10"></script>
+  <script defer src="scripts/medical.js?v=10"></script>
+  <script defer src="scripts/work.js?v=10"></script>
+  <script defer src="scripts/services.js?v=10"></script>
+  <script defer src="scripts/contact.js?v=10"></script>
+  <script defer src="scripts/main.js?v=10"></script>
 </body>
 </html>

@@ -3,7 +3,6 @@
 .foot {
   position: relative;
   border-top: var(--border-thin);
-  padding-top: var(--space-7);
   background-color: var(--bg);
   overflow: hidden;
 }
@@ -81,8 +80,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-top: var(--border-thin);
+  padding-block: var(--space-5);
   font-size: var(--text-mono);
   text-transform: uppercase;
   color: var(--fg-dim);

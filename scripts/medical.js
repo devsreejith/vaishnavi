@@ -287,6 +287,14 @@
 
       drawCornerBrackets(mainX, mainY, mainW, mainH, 16, C_LIME, 1.8);
 
+      // Label positioned directly above the inner Axial CT box (no outer box)
+      ctx.save();
+      ctx.font = '500 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = C_LIME;
+      ctx.textAlign = 'left';
+      ctx.fillText('OBJ_02 / DICOM.MPR.SEGMENT', mainX, mainY - 12);
+      ctx.restore();
+
       // 3. Anatomical Axial CT Body + Organs
       const cx = mainX + mainW * 0.48;
       const cy = mainY + mainH * 0.52;
