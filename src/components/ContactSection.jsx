@@ -1,79 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, Mail, ArrowUpRight, FileText } from 'lucide-react';
+import { Check, Copy, ArrowUpRight, FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
-  const sparkCanvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = sparkCanvasRef.current;
-    if (!canvas) return undefined;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return undefined;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = null;
-
-    const particles = Array.from({ length: 42 }, (_, idx) => ({
-      x: 0.36 + Math.random() * 0.32,
-      y: 0.1 + Math.random() * 0.6,
-      vy: 0.0005 + Math.random() * 0.001,
-      sway: 0.004 + Math.random() * 0.008,
-      phase: idx * 0.67,
-      r: Math.random() < 0.25 ? 2.8 : 1.1 + Math.random() * 1.4,
-      lime: idx % 2 === 0,
-      alpha: 0.25 + Math.random() * 0.6
-    }));
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const draw = (now) => {
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-      if (!w || !h) return;
-
-      const t = now * 0.0015;
-      ctx.clearRect(0, 0, w, h);
-
-      particles.forEach((p) => {
-        if (!reducedMotion) {
-          p.y -= p.vy;
-          if (p.y < 0.04) p.y = 0.64;
-        }
-        const px = (p.x + Math.sin(t + p.phase) * p.sway) * w;
-        const py = p.y * h;
-        const fade = Math.sin(Math.min(1, Math.max(0, (0.64 - p.y) / 0.6)) * Math.PI);
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.lime
-          ? `rgba(198, 255, 61, ${(p.alpha * fade).toFixed(2)})`
-          : `rgba(237, 239, 242, ${(p.alpha * 0.8 * fade).toFixed(2)})`;
-        ctx.fill();
-      });
-
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(draw);
-      }
-    };
-
-    resize();
-    draw(performance.now());
-    window.addEventListener('resize', resize, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -153,14 +84,6 @@ export default function ContactSection() {
           {/* Primary & Verified External Links */}
           <div className="pt-2 flex flex-wrap items-center gap-3.5">
             <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2.5 border border-lime/65 bg-lime px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-obsidian transition-all hover:bg-ivory"
-            >
-              <Mail size={14} />
-              <span>Write an Email</span>
-            </a>
-
-            <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -192,31 +115,11 @@ export default function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Right Column: Wireframe Hand & Rising Particle Stream (Attached Image 1) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.85 }}
-          className="lg:col-span-6 relative mx-auto w-full max-w-lg overflow-hidden border border-lime/15 bg-obsidian"
-        >
-          <img
-            src="./media/contact-hand.jpg"
-            alt="Wireframe spatial AI hand with rising point-cloud particles"
-            className="w-full h-auto block object-cover mix-blend-screen opacity-95"
-          />
-          {/* Live rising acid-lime & silver particle overlay above hand palm */}
-          <canvas
-            ref={sparkCanvasRef}
-            className="pointer-events-none absolute inset-0 h-full w-full"
-            aria-hidden="true"
-          />
-          {/* Edge vignette fading cleanly into obsidian background */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/40"
-            aria-hidden="true"
-          />
-        </motion.div>
+        {/* Right Column: Open Spatial Stage for Realistic 3D Hand + Finger Waves */}
+        <div
+          className="lg:col-span-6 pointer-events-none min-h-[290px] sm:min-h-[340px] lg:min-h-[430px]"
+          aria-hidden="true"
+        />
       </div>
 
       {/* Minimal Editorial Footer */}

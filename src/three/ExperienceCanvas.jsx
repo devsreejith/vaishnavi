@@ -246,6 +246,8 @@ export default function ExperienceCanvas({
         <directionalLight position={[5, 4, -9]} intensity={0.38} color="#C6FF3D" />
         <pointLight position={[-3, 1.5, -34]} intensity={1.8} distance={26} color="#C6FF3D" />
         <pointLight position={[1, 2, -136]} intensity={1.6} distance={26} color="#EDEFF2" />
+        <pointLight position={[3.8, 2.2, -151.5]} intensity={2.8} distance={20} color="#EDEFF2" />
+        <pointLight position={[-0.6, 1.2, -154.0]} intensity={1.5} distance={18} color="#C6FF3D" />
 
         <CameraChoreography
           isMobile={isMobile}

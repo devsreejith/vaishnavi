@@ -108,7 +108,6 @@ function DepthReliefSurface({ textureUrl, width, height, depth = 0.42, scanActiv
 export function WorkEnvironments({ hoveredProjectId, isMobile, reducedMotion }) {
   const clusterRefs = [useRef(), useRef(), useRef(), useRef()];
   const lidarSweepRef = useRef();
-  const medMaskPulseRef = useRef();
   const irRigRef = useRef();
 
   const {
@@ -120,17 +119,9 @@ export function WorkEnvironments({ hoveredProjectId, isMobile, reducedMotion }) 
     const mats = createVehicleMaterials();
 
     // =========================================================================
-    // PROJECT 01 Foreground 3D Calipers & Orbital Frame (z = -34)
+    // PROJECT 01 Foreground 3D Calipers (z = -34, no outer circle)
     // =========================================================================
     const med = new THREE.Group();
-    const medRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.75, 0.014, 10, 64),
-      new THREE.MeshBasicMaterial({ color: 0xc9cdd2, transparent: true, opacity: 0.32 })
-    );
-    medRing.scale.set(1.06, 0.82, 1);
-    medRing.position.z = 0.36;
-    med.add(medRing);
-
     const caliperSegs = [
       [-1.78, 1.08, 0.42], [-1.78, 1.32, 0.42], [-1.78, 1.32, 0.42], [-1.52, 1.32, 0.42],
       [1.78, 1.08, 0.42], [1.78, 1.32, 0.42], [1.78, 1.32, 0.42], [1.52, 1.32, 0.42],
@@ -138,7 +129,6 @@ export function WorkEnvironments({ hoveredProjectId, isMobile, reducedMotion }) 
       [1.78, -1.08, 0.42], [1.78, -1.32, 0.42], [1.78, -1.32, 0.42], [1.52, -1.32, 0.42]
     ];
     med.add(createLinesMesh(caliperSegs, 0xc6ff3d, 0.72));
-    medMaskPulseRef.current = medRing;
 
     // =========================================================================
     // PROJECT 02 (z = -54, Left Half): Isometric 3D LiDAR Highway
@@ -288,15 +278,12 @@ export function WorkEnvironments({ hoveredProjectId, isMobile, reducedMotion }) 
       { x: 0.35, z: 2.25, rot: 0, mask: mats.egoPaint }
     ].forEach(({ x, z, rot, mask }) => {
       const vGrp = new THREE.Group();
-      vGrp.position.set(x, 0.08, z);
+      vGrp.position.set(x, 0.02, z);
       vGrp.rotation.y = rot;
-      vGrp.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.92), mask));
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.1, 0.5), mats.glass);
-      roof.position.y = 0.09;
-      vGrp.add(roof);
-      const bbox = createAnnotationCuboid(0.56, 0.24, 1.02, 0xc6ff3d, 0.95);
-      bbox.position.y = 0.02;
-      vGrp.add(bbox);
+      const realisticCar = buildSmoothCar(false, mats, mask);
+      realisticCar.group.scale.setScalar(0.275);
+      vGrp.add(realisticCar.group);
+      vGrp.add(createAnnotationCuboid(0.56, 0.34, 1.06, 0xc6ff3d, 0.95));
       inter.add(vGrp);
     });
 
@@ -485,11 +472,6 @@ export function WorkEnvironments({ hoveredProjectId, isMobile, reducedMotion }) 
 
     if (lidarSweepRef.current && !reducedMotion && clusterRefs[1]?.current?.visible) {
       lidarSweepRef.current.rotation.y = t * 0.45;
-    }
-
-    if (medMaskPulseRef.current && !reducedMotion && clusterRefs[0]?.current?.visible) {
-      const pulse = 1 + Math.sin(t * 2.2) * 0.025;
-      medMaskPulseRef.current.scale.set(pulse, pulse, 1);
     }
 
     if (irRigRef.current && clusterRefs[3]?.current?.visible) {

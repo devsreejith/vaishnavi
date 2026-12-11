@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getCircularPointTexture } from './pointTexture';
+import { RealisticContactHand } from './RealisticContactHand';
 
 /**
  * Capabilities Trio (z = -103) + Animated 3D Point-Cloud Portrait (z = -121) + Calm Contact Nebula (z = -139)
@@ -224,7 +225,7 @@ export function CapabilitiesAndAbout3D({ activeCapability, isMobile, reducedMoti
         </mesh>
       </group>
 
-      {/* CONTACT — CALMER ATMOSPHERIC CONSTELLATION FIELD (z = -156) */}
+      {/* CONTACT — CALMER ATMOSPHERIC CONSTELLATION FIELD + REALISTIC 3D HAND (z = -156) */}
       <group position={[0, 0, -156]}>
         <points geometry={contactStarsGeo}>
           <pointsMaterial
@@ -239,6 +240,11 @@ export function CapabilitiesAndAbout3D({ activeCapability, isMobile, reducedMoti
           />
         </points>
       </group>
+      <RealisticContactHand
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+        pointerRef={pointerRef}
+      />
     </group>
   );
 }
