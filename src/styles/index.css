@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0b0d10;
+  --navy-deep: #12161b;
+  --blue-electric: #9ce02e;
+  --cyan-glow: #c6ff3d;
+  --purple-atmo: #c9cdd2;
+  --gold-accent: #c6ff3d;
+  --text-primary: #edeff2;
+  --text-secondary: #949ba4;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(201, 205, 210, 0.16);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(201, 205, 210, 0.16);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 13, 16, 0.78) 0%,
+    rgba(5, 5, 5, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(198, 255, 61, 0.16);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 22, 27, 0.68) 0%,
+    rgba(5, 5, 5, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(198, 255, 61, 0.24);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 24px rgba(198, 255, 61, 0.34);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 26px rgba(198, 255, 61, 0.28);
+}
+
+/* Projected 3D LiDAR Bounding-Box Labels */
+.lidar-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border: 1px solid rgba(198, 255, 61, 0.78);
+  background: rgba(5, 5, 5, 0.84);
+  color: #c6ff3d;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.lidar-tag.is-chrome {
+  border-color: rgba(201, 205, 210, 0.65);
+  color: #edeff2;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 255, 61, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 255, 61, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
